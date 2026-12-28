@@ -17,6 +17,13 @@
 //     + Allow the user, via prompts, to choose between signing up, logging in, or changing the password.
 //     + If the user only writes "exit," they exit the current process, and the choice question is asked again.
 let userName = ``
+
+class BankUsers {
+    static Users = []
+    constructor(){
+        BankUsers.Users.push(this)
+    }
+}
 class SingUp {
     constructor(name,mail,pass){
         this.name = name
@@ -87,21 +94,25 @@ const  checkEmail = (email) =>  {
     }else if(email.replace(` `,``).length < 10 ){
         console.log(`lmail fih 9al mn 10 charachters`);
         return false
-    }else if(!(/^[@]/.test(email))){
+    }else if(!(email.includes(`@`))){
         console.log(`makinach @`);
         return false
-    }else{
+    }else if(BankUsers.Users.some(e => e.email == email)){
+        console.log(`dar email mst3ml`);
+        alert(`had l email kayn 3dna`)
+        return false
+    }
+    else{
         console.log(`kolchi howa hadak`);
         return true
     }
 }
 
-//             # Age:
-//             - Check for leading, trailing, or middle spaces.
-//             - Verify that only digits are entered.
-//             - Do not save the Age if it has 0 characters, or if it has 3 characters or more.
 const checkAge = (age) => {
-    if(age.includes(` `) ){
+    if(age != age.trim()){
+        console.log(`ma dkhl walo fl input wla dar space fjnab`);
+        return false
+    }else if(age.includes(` `) ){
         console.log(`dayr space fl input`);
         return false
     }else if(/^[0-9]+$/.test(age)){
@@ -115,6 +126,28 @@ const checkAge = (age) => {
 //             - Do not save the Password if it has spaces in the middle.
 //             - Require at least one special character from the set: ["@", "#", "-", "+", "*", "/"].
 //             - Require at least 7 characters to confirm the password.
+const checkPassword = (password) => {
+    if(password != password.trim()){
+        console.log(`ma dkhl walo fl input`);
+        return false
+    }else if(password.includes(` `) ){
+        console.log(`dayr space fl input`);
+        return false
+    }else if(password.replace(` `,``).length < 10 ){
+        console.log(`lmail fih 9al mn 10 charachters`);
+        return false
+    }else if(!(password.includes(`@`) || password.includes(`#`) || password.includes(`-`) || password.includes(`+`) || password.includes(`*`) || password.includes(`/`))){
+        console.log(`makin hta symbol fl password`);
+        return false
+    }else if(password.length < 8){
+        console.log(`dar 9al mn 8 fl password`);
+        return false
+    }
+    else{
+        console.log(`kolchi howa hadak`);
+        return true
+    }
+}
 
 //             # Password_confirmed:
 //             - The user must re-enter their exact password; otherwise, they are blocked.
