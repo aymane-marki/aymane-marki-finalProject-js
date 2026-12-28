@@ -3,9 +3,6 @@
 // - Account Creation and Management:
 //     + Allow the user, via prompts, to choose between signing up, logging in, or changing the password.
 //     + If the user only writes "exit," they exit the current process, and the choice question is asked again.
-let userName = ``
-let emailSingUp = ``
-let passwordSingUp = ``
 
 class BankUsers {
     static Users = []
@@ -13,6 +10,7 @@ class BankUsers {
         BankUsers.Users.push(this)
     }
 }
+// let user1 = new BankUsers()
 class SingUp {
     constructor(name,email,pass){
         this.name = name
@@ -36,7 +34,7 @@ class AskedAgain {
 }
 const  checkName = (fullName) =>  {
     let space = fullName.split(` `)
-    console.log(`t7ydat space flwl wlkhr ila kant`);
+    // console.log(`t7ydat space flwl wlkhr ila kant`);
     if(fullName != fullName.trim()){
         console.log(`ma dkhl walo fl input wla dar space fjnab`);
         return false
@@ -52,10 +50,8 @@ const  checkName = (fullName) =>  {
     }else if(fullName.replace(` `,``).length < 5 ){
         console.log(`dar smiya 9al mn 5`);
         return false
-    }else if(!(/^[a-zA-Z]/.test(fullName))){
-        console.log(`dar ra9m wla special charackters`);
-        return false
-    }else{
+    
+    }else if(/[a-zA-Z]/.test(fullName)){
         console.log(`kolchi howa hadak`);
         return true
     }
@@ -128,7 +124,7 @@ const checkPassword = (password) => {
 //             # Email:
 //             - Check if the email exists in our Database.
 const checkLoginEmail = (loginEmail) => {
-    if(BankUsers.Users.some(e => e !== loginEmail)){
+    if(BankUsers.Users.some(e => e.email !== loginEmail)){
         console.log(`dkhl email makinch f database`);
         return false
     }else{
@@ -136,9 +132,19 @@ const checkLoginEmail = (loginEmail) => {
         return true
     }
 }
-            
+
 //             # Password:
 //             - Check if the entered password is associated with the previously entered email.
+
+const checkLoginPassword = (loginPassword) => {
+    if(BankUsers.Users.some(e => e.password !== loginPassword)){
+        console.log(`dkhl password makinch f database`);
+        return false
+    }else{
+        console.log(`dkhl password kayn f database`);
+        return true
+    }
+}
 
 //         * If the user chooses to change the password:
 //             - They must enter their existing Email in the Database.
@@ -146,6 +152,48 @@ const checkLoginEmail = (loginEmail) => {
 //         * After the user logs in, display the amount they have in their bank (user's choice) and offer them services:
 //             # Logout:
 //             - If the user chooses this option, they are logged out and offered the option, as at the beginning, to sign up, log in, or change the password.
+let userName 
+let age
+let emailSingUp 
+let passwordSingUp 
+let user
+let choose
+while(true){
+
+    choose = prompt(`khtar ach bghiti dir`)
+
+    if(choose == `exit`){
+        alert(`ok`)
+        break
+    }
+    else if(choose == `signup`){
+    userName = prompt(`dkhl smitk`)
+    if(checkName(userName)){
+        age = prompt(`chhal endk mn 3am`)
+        if(checkAge(age)){
+            emailSingUp = prompt(`dkhl email`)
+            if(checkEmail(emailSingUp)){
+                passwordSingUp = prompt(`dkhl password`)
+                if(checkPassword(passwordSingUp)){
+                    alert(`mrhba a ${userName}`)
+                     user = new SingUp(userName,emailSingUp,passwordSingUp)
+                    console.log(BankUsers.Users);
+                }else{
+                    alert(`chi haja mahiyach fl password`)
+                }
+            }else{
+                alert(`chi haja mahiyach fl email`)
+            }
+        }else{
+            alert(`chi haja mahiyach fl age`)
+        }
+    }else{
+        alert(`smiya mahiyach`)
+    }
+}else if(choose == `login`){
+
+}
+}
             
 //             # Withdraw Money:
 //             - If the user chooses this option, they can withdraw an amount from their bank (not exceeding the available amount).
