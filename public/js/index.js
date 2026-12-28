@@ -37,12 +37,13 @@ class ChangePassword {
 class AskedAgain {
 
 }
-const  check = (example) =>  {
-    let space = example.split(` `)
-    if(example.trim() != example ){
-        console.log(`dakchi li dkhl ghalat asln`);
+const  checkName = (fullName) =>  {
+    let space = fullName.split(` `)
+    console.log(`t7ydat space flwl wlkhr ila kant`);
+    if(fullName != fullName.trim()){
+        console.log(`ma dkhl walo fl input wla dar space fjnab`);
         return false
-    }else if(example.charAt(0).toUpperCase() != example.charAt(0) && example.slice(1).toLowerCase() != example.slice(1) ){
+    }else if(fullName.charAt(0).toUpperCase() != fullName.charAt(0) && fullName.slice(1).toLowerCase() != fullName.slice(1) ){
         console.log(`dkhl l7ar lwl sghir`);
         return false
     }else if(space.length > 0)
@@ -51,40 +52,64 @@ const  check = (example) =>  {
                 console.log(`dar space w ma bdach b 7arf kbir`);
            return false
        }
-    }else if(example.replace(` `,``).length < 5 ){
+    }else if(fullName.replace(` `,``).length < 5 ){
         console.log(`dar smiya 9al mn 5`);
         return false
-    }else if(!(/^[a-zA-Z]/.test(example))){
+    }else if(!(/^[a-zA-Z]/.test(fullName))){
         console.log(`dar ra9m wla special charackters`);
         return false
+    }else{
+        console.log(`kolchi howa hadak`);
+        return true
     }
 }
 
 // }
 
 //         * If the user chooses to sign up, here are the details they must enter:
-//             # Name (Full):
-//             - Check for leading or trailing spaces.
-//             - The first letter should be capitalized.
-//             - After each space, the first letter should remain capitalized.
-//             - Check that all other characters are in lowercase.
-//             - Do not save the Name if it has less than 5 characters (excluding spaces).
-//             - Do not save the Name if it contains numbers, "@", or similar special characters.
-
+//            
 //             # Email:
 //             - Check for leading or trailing spaces.
 //             - Convert all letters to lowercase.
 //             - Do not save the Email if it has spaces in the middle.
-    prompt(`jidkdk`)
 //             - Do not save the Email if it has fewer than 10 characters (excluding spaces).
 //             - Do not save the Email if it does not contain exactly one "@" symbol.
 //             - Ensure the email is unique.
+const  checkEmail = (email) =>  {
+    email = email.toLowerCase()
+    console.log(`rj3 kolchi ila lower case`);
+    if(email != email.trim()){
+        console.log(`ma dkhl walo fl input`);
+        return false
+    }else if(email.includes(` `) ){
+        console.log(`dayr space fl input`);
+        return false
+    }else if(email.replace(` `,``).length < 10 ){
+        console.log(`lmail fih 9al mn 10 charachters`);
+        return false
+    }else if(!(/^[@]/.test(email))){
+        console.log(`makinach @`);
+        return false
+    }else{
+        console.log(`kolchi howa hadak`);
+        return true
+    }
+}
 
 //             # Age:
 //             - Check for leading, trailing, or middle spaces.
 //             - Verify that only digits are entered.
 //             - Do not save the Age if it has 0 characters, or if it has 3 characters or more.
-
+const checkAge = (age) => {
+    if(age.includes(` `) ){
+        console.log(`dayr space fl input`);
+        return false
+    }else if(/^[0-9]+$/.test(age)){
+        console.log(`dkhl chi haja mn ghir numbers fl input`);
+    }else if(age.length < 2 || age <= 0){
+        console.log(`dar zero wla fat 2 numbers`);
+    }
+}
 //             # Password:
 //             - Check for leading or trailing spaces.
 //             - Do not save the Password if it has spaces in the middle.
