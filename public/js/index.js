@@ -1,22 +1,11 @@
-// ### First Project JavaScript:
-
-// ## 1 - Instructions:
-// - Create a folder named: first_project_js_firstName_lastName
-// - Create a repository with the same name as the folder
-// - Adhere to the folder structure
-// - Individual work
-// - Minimum of 10 commits
-// - Deadline: One day
-// - Use of object classes, arrays, functions, prompts, etc.
-
-// ## 2 - Project Objective:
-// - Create a JavaScript program that simulates logging into a bank account using only the console to interact with the user.
 
 // ## 3 - Instructions:
 // - Account Creation and Management:
 //     + Allow the user, via prompts, to choose between signing up, logging in, or changing the password.
 //     + If the user only writes "exit," they exit the current process, and the choice question is asked again.
 let userName = ``
+let emailSingUp = ``
+let passwordSingUp = ``
 
 class BankUsers {
     static Users = []
@@ -25,18 +14,19 @@ class BankUsers {
     }
 }
 class SingUp {
-    constructor(name,mail,pass){
+    constructor(name,email,pass){
         this.name = name
-        this.mail = mail
+        this.email = email
         this.pass = pass
+         BankUsers.Users.push(this)
     }
-
-
-
-
 }
 class LogIn {
-    
+    constructor(email,password){
+        this.email = email
+        this.password = password
+       
+    }
 }
 class ChangePassword {
 
@@ -70,18 +60,6 @@ const  checkName = (fullName) =>  {
         return true
     }
 }
-
-// }
-
-//         * If the user chooses to sign up, here are the details they must enter:
-//            
-//             # Email:
-//             - Check for leading or trailing spaces.
-//             - Convert all letters to lowercase.
-//             - Do not save the Email if it has spaces in the middle.
-//             - Do not save the Email if it has fewer than 10 characters (excluding spaces).
-//             - Do not save the Email if it does not contain exactly one "@" symbol.
-//             - Ensure the email is unique.
 const  checkEmail = (email) =>  {
     email = email.toLowerCase()
     console.log(`rj3 kolchi ila lower case`);
@@ -121,11 +99,6 @@ const checkAge = (age) => {
         console.log(`dar zero wla fat 2 numbers`);
     }
 }
-//             # Password:
-//             - Check for leading or trailing spaces.
-//             - Do not save the Password if it has spaces in the middle.
-//             - Require at least one special character from the set: ["@", "#", "-", "+", "*", "/"].
-//             - Require at least 7 characters to confirm the password.
 const checkPassword = (password) => {
     if(password != password.trim()){
         console.log(`ma dkhl walo fl input`);
@@ -148,13 +121,21 @@ const checkPassword = (password) => {
         return true
     }
 }
-
 //             # Password_confirmed:
 //             - The user must re-enter their exact password; otherwise, they are blocked.
 
 //         * If the user chooses to log in, here are the details they must enter:
 //             # Email:
 //             - Check if the email exists in our Database.
+const checkLoginEmail = (loginEmail) => {
+    if(BankUsers.Users.some(e => e !== loginEmail)){
+        console.log(`dkhl email makinch f database`);
+        return false
+    }else{
+        console.log(`dkhl email kayn f database`);
+        return true
+    }
+}
             
 //             # Password:
 //             - Check if the entered password is associated with the previously entered email.
